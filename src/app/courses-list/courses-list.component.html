@@ -1,0 +1,18 @@
+<h2>{{ title }}</h2>
+<!-- wishlist -->
+@if (wishlist.length) {
+<div class="wishlist-banner">
+  <span>My wishlist: </span>
+  @for (course of wishlist; track course.title) {
+  <span class="wishlist-item">{{ course.title }}</span>
+  }
+</div>
+}
+<!-- course card -->
+@for (course of courses; track course.id) {
+<app-course-card
+  [course]="course"
+  (courseBooked)="onCourseBooked($event)"
+  (wishListAdded)="onAddToWishList($event)"
+></app-course-card>
+}

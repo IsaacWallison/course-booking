@@ -1,0 +1,48 @@
+<h2>All Students</h2>
+<!-- loading -->
+@if (loading) {
+<p>Loading students...</p>
+}
+<!-- error -->
+@if (errorMessage) {
+<div class="error">
+  <p>{{ errorMessage }}</p>
+</div>
+}
+<!-- not loading and not error -->
+@if (!loading && !errorMessage) {
+<!--  list is not empty -->
+@if (students.length > 0) {
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Enrolled Courses</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.id) {
+    <tr>
+      <td>{{ student.id }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.email }}</td>
+      <td>
+        @if (student.enrolledCourseIds?.length) {
+        <!-- student has enrolled courses -->
+        @for (courseId of student.enrolledCourseIds; track courseId) {
+        {{ getCourseTitle(courseId) }}<br />
+        } }
+        <!-- No enrolled courses to list -->
+        @else { No courses }
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+}
+<!-- list empty -->
+@else {
+<p>No students.</p>
+} }

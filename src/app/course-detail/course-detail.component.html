@@ -1,0 +1,15 @@
+<h2>Course detail</h2>
+
+@if (course) {
+<div>
+  <h3>{{ course.title }}</h3>
+  <p>{{ course.description }}</p>
+  <p>{{ course.price | currency }}</p>
+  <p>{{ course.date | date : "longDate" }}</p>
+  <img [src]="course.image" [alt]="course.title" width="100" />
+
+  <hr />
+
+  <button (click)="goToCourses()">Go to courses</button>
+</div>
+}

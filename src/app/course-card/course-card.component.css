@@ -1,0 +1,34 @@
+.course-card {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.special-offer {
+  color: #007e26;
+  padding: 1rem;
+  border: 1px solid #007e26;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+button {
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-right: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #7f8499;
+  cursor: not-allowed;
+}
